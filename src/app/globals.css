@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bone: #efe9df;
+  --color-paper: #f7f3ec;
+  --color-cream: #f3ede3;
+  --color-sand: #d8c9b6;
+  --color-ink: #1a1713;
+  --color-ink-soft: #26211c;
+  --color-clay: #9b482f;
+  --color-clay-deep: #7d3622;
+  --color-clay-light: #dc9272;
+  --color-olive: #6b6e52;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-condensed: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #6c5a4d var(--color-ink);
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-clay);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Зерно поверх всей страницы                                         */
+/* ------------------------------------------------------------------ */
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.075;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Каркас и служебные классы                                          */
+/* ------------------------------------------------------------------ */
+
+.wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .wrap {
+    padding-inline: 3.5rem;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 220;
+  border-radius: 999px;
+  background: var(--color-clay);
+  color: var(--color-cream);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-cream) 24%, transparent);
+}
+
+.text-outline-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--color-ink) 20%, transparent);
+}
+
+/* Крупный словесный знак в футере: размер подобран под «B&T Art Studio» */
+.footer-wordmark {
+  font-size: clamp(2.7rem, 15vw, 15rem);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Типографика героя: размер зависит от длины слова в языке           */
+/* ------------------------------------------------------------------ */
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  font-size: clamp(4.1rem, 12vw, 12.4rem);
+}
+
+.hero-title[data-locale="en"] {
+  font-size: clamp(3.9rem, 11.4vw, 11.8rem);
+}
+
+.hero-title[data-locale="sr"],
+.hero-title[data-locale="fr"] {
+  font-size: clamp(3.7rem, 10.8vw, 11.2rem);
+}
+
+.hero-title[data-locale="uk"] {
+  font-size: clamp(4rem, 11.8vw, 12.2rem);
+}
+
+.hero-title[data-locale="de"] {
+  font-size: clamp(3.05rem, 9.2vw, 9.6rem);
+  letter-spacing: -0.04em;
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding: 0.08em 0 0.26em;
+  margin: -0.08em 0 -0.26em;
+}
+
+.hero-line {
+  display: block;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Бегущие строки и вращающийся штамп                                 */
+/* ------------------------------------------------------------------ */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+@keyframes marqueeMove {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.fragments-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeMove var(--fragments-duration, 56s) linear infinite;
+  will-change: transform;
+}
+
+.fragments-track--reverse {
+  animation-direction: reverse;
+}
+
+.fragments-row:hover .fragments-track {
+  animation-play-state: paused;
+}
+
+.stamp-spin {
+  animation: stampSpin 30s linear infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes stampSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scroll-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 54px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-cream) 22%, transparent);
+}
+
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream);
+  animation: scrollLine 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: translateY(-105%);
+  }
+  100% {
+    transform: translateY(210%);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Манифест                                                           */
+/* ------------------------------------------------------------------ */
+
+.manifest-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-clay);
+  padding-right: 0.05em;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Точки в разборе работы                                             */
+/* ------------------------------------------------------------------ */
+
+.hotspot-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-cream) 70%, transparent);
+  animation: hotspotPulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+
+.hotspot-pulse--active::before {
+  inset: -10px;
+  border-color: color-mix(in srgb, var(--color-clay-light) 85%, transparent);
+  animation-duration: 1.9s;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Модальное окно, меню, мелкие появления                             */
+/* ------------------------------------------------------------------ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes menuLinkIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalPanelIn 0.55s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+.menu-link {
+  animation: menuLinkIn 0.65s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+/* Тонкие полосы-разделители с «музейной» подписью */
+.museum-rule {
+  height: 1px;
+  flex: 1;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Лента направлений: pin-анимация только при разрешённой анимации    */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .directions-track {
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  prefers-reduced-motion                                             */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .fragments-track,
+  .stamp-spin,
+  .scroll-line::after,
+  .hotspot-pulse::before,
+  .animate-fade-in,
+  .animate-fade-up,
+  .animate-modal-in,
+  .menu-link {
+    animation: none !important;
+  }
+
+  .fragments-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .hotspot-pulse::before {
+    display: none;
+  }
+
+  .directions-hint-scroll,
+  .directions-progress {
+    display: none !important;
+  }
+
+  .directions-hint-swipe {
+    display: inline-flex !important;
+  }
+}
