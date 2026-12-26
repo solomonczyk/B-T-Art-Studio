@@ -2,6 +2,8 @@
 
 Одностраничный лендинг-портфолио мастерской **B&T Art Studio**: ручные люстры, подвазонники из пенопласта, картины и стены под камень. На сайте только сами работы (название, жанр, материалы, размеры, составляющие, описание), видео, ссылки на соцсети и контакты — без цен, стоимости, покупок, заказов, скидок и услуг.
 
+**Прод:** https://bt-art-studio.vercel.app (Vercel-проект `andy-s-projects26/bt-art-studio`, подключён к GitHub — push в `main` запускает автодеплой).
+
 > **Важно:** это демонстрационная версия. Названия работ, изображения, видео, ссылки на YouTube/TikTok/Telegram, телефон и почта — **заглушки**. В футере выводится дисклеймер `dict.footer.demoNotice` («Демонстрационная версия: названия работ, изображения, видео и контакты — заглушки»), переведённый на все 6 языков. Перед публикацией замените данные в `src/data/works.ts`, `src/data/site.ts`, `public/works/`, `public/og.jpg` и тексты в `src/i18n/*.ts`.
 
 ## Стек
@@ -114,8 +116,12 @@ scripts/
 
 ### Vercel
 
+Сайт уже задеплоен: https://bt-art-studio.vercel.app. Проект `andy-s-projects26/bt-art-studio` связан с репозиторием GitHub, поэтому каждый push в `main` автоматически деплоится в production. В настройках проекта задана переменная `NEXT_PUBLIC_SITE_URL=https://bt-art-studio.vercel.app` (Production и Development).
+
+Если пересоздаёте проект с нуля:
+
 1. Импортировать репозиторий `https://github.com/solomonczyk/B-T-Art-Studio.git` в Vercel (Framework Preset: Next.js, Build Command: `next build`, Output: `.next`).
-2. При необходимости задать `NEXT_PUBLIC_SITE_URL` (например, `https://bt-art-studio.vercel.app` или собственный домен).
+2. Задать `NEXT_PUBLIC_SITE_URL` (например, `https://bt-art-studio.vercel.app` или собственный домен).
 3. Либо из CLI: `npx vercel` / `npx vercel --prod` (потребуется `vercel login`).
 
 ### Свой хостинг
