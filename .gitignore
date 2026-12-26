@@ -31,3 +31,5 @@ yarn-error.log*
 # local tooling
 /tmp
 /contact-sheet.jpg
+
+.vercel
