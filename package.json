@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "artworks": "node scripts/generate-artworks.mjs"
+    "typecheck": "tsc --noEmit",
+    "artworks": "node scripts/generate-artworks.mjs",
+    "postinstall": "node scripts/fix-bin-shims.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

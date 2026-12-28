@@ -25,8 +25,11 @@ npm run dev        # http://localhost:3000 → редирект на /ru
 npm run build      # production-сборка (SSG для /ru /en /sr /fr /uk /de)
 npm run start      # запуск production-сборки
 npm run lint       # ESLint
+npm run typecheck  # проверка типов (tsc --noEmit)
 npm run artworks   # перегенерировать демо-изображения public/works/*.webp (~2–3 мин)
 ```
+
+> **Windows и символ `&` в пути.** Локальная папка проекта — `F:\Dev\Projects\B&T studio Art`. Символ `&` в пути ломает стандартные `.cmd`-обёртки npm (`SET dp0=%~dp0`), поэтому после `npm install` / `npm ci` автоматически запускается `postinstall` → `scripts/fix-bin-shims.mjs`, который добавляет кавычки в обёртки `node_modules/.bin/*.cmd`. На Linux/macOS и на Vercel скрипт ничего не делает.
 
 Переменная окружения (необязательно):
 
@@ -84,6 +87,7 @@ public/
   og.jpg                            # OG-обложка 1200×630
 scripts/
   generate-artworks.mjs             # генератор демо-изображений (sharp + SVG)
+  fix-bin-shims.mjs                 # postinstall: чинит .cmd-обёртки npm при `&` в пути (Windows)
 ```
 
 ### Секции страницы (по порядку)
@@ -142,7 +146,9 @@ npm run start   # слушает 3000; поставьте за Caddy/nginx с HT
 | `npm run build` | Production-сборка (SSG для 6 локалей) |
 | `npm run start` | Запуск production-сборки |
 | `npm run lint` | Проверка ESLint |
+| `npm run typecheck` | Проверка типов (`tsc --noEmit`) |
 | `npm run artworks` | Перегенерация демо-изображений в `public/works/` (занимает ~2–3 минуты) |
+| `npm run postinstall` | Автозапуск после установки: `fix-bin-shims.mjs` (актуально только для Windows с `&` в пути) |
 
 ## Репозиторий
 
