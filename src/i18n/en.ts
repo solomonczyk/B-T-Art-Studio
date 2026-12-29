@@ -15,7 +15,7 @@ export const en: Dictionary = {
   seo: {
     title: "B&T Art Studio — handmade studio",
     description:
-      "Exhibition of B&T Art Studio: lighting, paintings and panels, stone reliefs and planters — eleven works from 2026.",
+      "Exhibition of B&T Art Studio: lighting, paintings and panels, stone reliefs and planters — twelve works from 2026.",
   },
   brand: {
     name: "B&T Art Studio",
@@ -46,8 +46,8 @@ export const en: Dictionary = {
     eyebrow: "Handmade studio · 2026",
     titleTop: "Handmade",
     titleAccent: "texture",
-    lead: "Lighting, painting, stone reliefs and planters. Eleven works assembled by hand from material that keeps the trace of the tool.",
-    meta: ["11 works", "4 directions", "2026"],
+    lead: "Lighting, painting, stone reliefs and planters. Twelve works assembled by hand from material that keeps the trace of the tool.",
+    meta: ["12 works", "4 directions", "2026"],
     ctaGallery: "View the exhibition",
     ctaVideo: "Work videos",
     featuredLabel: "02 — Panel “Emotion”, 2026",
@@ -70,7 +70,7 @@ export const en: Dictionary = {
       },
       {
         title: "Exhibition",
-        text: "Eleven works in four directions: from light and painting to stone reliefs and planters.",
+        text: "Twelve works in four directions: from light and painting to stone reliefs and planters.",
       },
     ],
   },
@@ -92,7 +92,7 @@ export const en: Dictionary = {
     title: "Selected",
     titleAccent: "works",
     description:
-      "Eleven works from 2026. Each card holds a photo gallery, dimensions, materials, components and the work’s passport.",
+      "Twelve works from 2026. Each card holds a photo gallery, dimensions, materials, components and the work’s passport.",
     filterLabel: "Direction",
     all: "All",
     shownPrefix: "Shown",
@@ -436,6 +436,27 @@ export const en: Dictionary = {
         "Dust with a soft dry brush; the protected surface may be wiped with a slightly damp cloth. Avoid standing water and waterlogged soil; when placed outdoors, move the planter to a dry room for the winter.",
       ]),
       alt: "Planter “Wave”: a tall sandstone planter with smooth wave-like ribs and greenery on top.",
+    },
+    "milky-drift": {
+      kind: "Panel",
+      title: "Milky Drift",
+      genre: "Textured interior panel · abstraction",
+      size: "93 × 56 cm",
+      materials:
+        "Structural (modelling) paste, acrylic, metallic pigments, gold and bronze leaf, semi-matt acrylic varnish; canvas reinforced with plywood",
+      components: [
+        "Canvas reinforced from the back with plywood",
+        "Relief of structural paste",
+        "Acrylic, metallic pigments and gold and bronze leaf",
+        "Semi-matt acrylic varnish",
+      ],
+      passport: passport([
+        "An abstract textured panel inspired by deep-space images from the Hubble telescope. A turquoise band in the centre evokes glowing interstellar gas breaking through dense dark clouds, while gold and bronze accents read as stardust. The vertical format and deep dark background gather the composition around the luminous centre.",
+        "Mixed media: structural (modelling) paste, acrylic, metallic pigments and gold- and bronze-toned leaf. The base is canvas reinforced on the reverse with glued plywood; the finish is a semi-matt acrylic varnish. The work exists as a single original (1/1).",
+        "93 × 56 cm (height × width), vertical orientation. The relief and gold accents catch light differently: directional side or top lighting brings out the texture best, as the volume and the sense of stardust shift with the light in the room.",
+        "Place in dry rooms away from direct moisture and heating appliances. Clean with a soft dry brush or a feather duster, without moisture or cleaning products; when moving, do not press or bend the relief.",
+      ]),
+      alt: "Milky Drift panel with a turquoise band and gold accents on a dark ground in a bright living room interior.",
     },
   },
 };

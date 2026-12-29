@@ -15,7 +15,7 @@ export const fr: Dictionary = {
   seo: {
     title: "B&T Art Studio — atelier d’objets faits main",
     description:
-      "Exposition de l’atelier B&T Art Studio : luminaires, peintures et panneaux, reliefs rocheux et cache-pots — onze œuvres de 2026.",
+      "Exposition de l’atelier B&T Art Studio : luminaires, peintures et panneaux, reliefs rocheux et cache-pots — douze œuvres de 2026.",
   },
   brand: {
     name: "B&T Art Studio",
@@ -46,8 +46,8 @@ export const fr: Dictionary = {
     eyebrow: "Atelier d’objets faits main · 2026",
     titleTop: "Matière",
     titleAccent: "façonnée",
-    lead: "Luminaires, peinture, reliefs rocheux et cache-pots. Onze œuvres assemblées à la main dans des matières qui gardent la trace de l’outil.",
-    meta: ["11 œuvres", "4 directions", "2026"],
+    lead: "Luminaires, peinture, reliefs rocheux et cache-pots. Douze œuvres assemblées à la main dans des matières qui gardent la trace de l’outil.",
+    meta: ["12 œuvres", "4 directions", "2026"],
     ctaGallery: "Voir l’exposition",
     ctaVideo: "Vidéos des œuvres",
     featuredLabel: "02 — Panneau « Émotion », 2026",
@@ -70,7 +70,7 @@ export const fr: Dictionary = {
       },
       {
         title: "Exposition",
-        text: "Onze œuvres en quatre directions : de la lumière et de la peinture aux reliefs rocheux et aux cache-pots.",
+        text: "Douze œuvres en quatre directions : de la lumière et de la peinture aux reliefs rocheux et aux cache-pots.",
       },
     ],
   },
@@ -84,7 +84,7 @@ export const fr: Dictionary = {
     openHint: "Montrer dans l’exposition",
     endCardIndex: "05",
     endCardTitle: "Toute l’exposition",
-    endCardText: "Réunir les onze œuvres dans un même flux.",
+    endCardText: "Réunir les douze œuvres dans un même flux.",
     endCardCta: "Ouvrir l’exposition",
   },
   gallery: {
@@ -92,7 +92,7 @@ export const fr: Dictionary = {
     title: "Œuvres",
     titleAccent: "choisies",
     description:
-      "Onze œuvres de 2026. Chaque fiche réunit une galerie de photos, les dimensions, les matériaux, les composants et le passeport de l’œuvre.",
+      "Douze œuvres de 2026. Chaque fiche réunit une galerie de photos, les dimensions, les matériaux, les composants et le passeport de l’œuvre.",
     filterLabel: "Direction",
     all: "Toutes",
     shownPrefix: "Affichées",
@@ -436,6 +436,27 @@ export const fr: Dictionary = {
         "Nettoyage au pinceau doux sec ; la surface protégée peut être essuyée avec un chiffon légèrement humide. Éviter l’eau stagnante et le substrat détrempé ; en extérieur, rentrer le cache-pot dans une pièce sèche pour l’hiver.",
       ]),
       alt: "Cache-pot « Vague » : un haut cache-pot couleur sable aux nervures ondulées et à la verdure en surface.",
+    },
+    "milky-drift": {
+      kind: "Panneau",
+      title: "Dérive laiteuse",
+      genre: "Panneau d’intérieur texturé · abstraction",
+      size: "93 × 56 cm",
+      materials:
+        "Pâte structurale (modelée), acrylique, pigments métallisés, feuille d’or et de bronze, vernis acrylique semi-mat ; toile renforcée par du contreplaqué",
+      components: [
+        "Toile renforcée au dos par du contreplaqué",
+        "Relief en pâte structurale",
+        "Acrylique, pigments métallisés et feuille d’or et de bronze",
+        "Vernis acrylique semi-mat",
+      ],
+      passport: passport([
+        "Un panneau abstrait texturé inspiré des images du cosmos lointain prises par le télescope Hubble. La bande turquoise au centre évoque un gaz interstellaire lumineux perçant des nuages sombres et denses, tandis que les accents or et bronze se lisent comme une poussière d’étoiles. Le format vertical et le fond sombre profond rassemblent la composition autour du centre lumineux.",
+        "Technique mixte : pâte structurale (modelée), acrylique, pigments métallisés et feuille aux tons or et bronze. Le support est une toile renforcée au revers par du contreplaqué collé ; la finition est un vernis acrylique semi-mat. L’œuvre existe en un seul original (1/1).",
+        "93 × 56 cm (hauteur × largeur), orientation verticale. Le relief et les accents dorés captent la lumière différemment : un éclairage dirigé latéral ou zénithal révèle au mieux la texture — le volume et la sensation de poussière d’étoiles changent selon la lumière de la pièce.",
+        "Placer dans des pièces sèches, à l’écart de l’humidité directe et des appareils de chauffage. Entretien : pinceau doux sec ou plumeau, sans humidité ni produits nettoyants ; lors du déplacement, ne pas comprimer ni plier le relief.",
+      ]),
+      alt: "Panneau « Dérive laiteuse » à la bande turquoise et aux accents dorés sur fond sombre, dans un intérieur clair de salon.",
     },
   },
 };

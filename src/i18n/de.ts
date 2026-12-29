@@ -15,7 +15,7 @@ export const de: Dictionary = {
   seo: {
     title: "B&T Art Studio — Werkstatt für Handarbeit",
     description:
-      "Ausstellung der Werkstatt B&T Art Studio: Leuchten, Malerei und Panels, Felsreliefs und Pflanzgefäße — elf Arbeiten aus 2026.",
+      "Ausstellung der Werkstatt B&T Art Studio: Leuchten, Malerei und Panels, Felsreliefs und Pflanzgefäße — zwölf Arbeiten aus 2026.",
   },
   brand: {
     name: "B&T Art Studio",
@@ -46,8 +46,8 @@ export const de: Dictionary = {
     eyebrow: "Werkstatt für Handarbeit · 2026",
     titleTop: "Handgemachte",
     titleAccent: "Textur",
-    lead: "Leuchten, Malerei, Felsreliefs und Pflanzgefäße. Elf Arbeiten, von Hand aus Materialien gebaut, die die Spur des Werkzeugs tragen.",
-    meta: ["11 Arbeiten", "4 Richtungen", "2026"],
+    lead: "Leuchten, Malerei, Felsreliefs und Pflanzgefäße. Zwölf Arbeiten, von Hand aus Materialien gebaut, die die Spur des Werkzeugs tragen.",
+    meta: ["12 Arbeiten", "4 Richtungen", "2026"],
     ctaGallery: "Ausstellung ansehen",
     ctaVideo: "Videos der Arbeiten",
     featuredLabel: "02 — Panel „Emotion“, 2026",
@@ -70,7 +70,7 @@ export const de: Dictionary = {
       },
       {
         title: "Ausstellung",
-        text: "Elf Arbeiten aus vier Richtungen: vom Licht und der Malerei zu Felsreliefs und Pflanzgefäßen.",
+        text: "Zwölf Arbeiten aus vier Richtungen: vom Licht und der Malerei zu Felsreliefs und Pflanzgefäßen.",
       },
     ],
   },
@@ -84,7 +84,7 @@ export const de: Dictionary = {
     openHint: "In der Ausstellung zeigen",
     endCardIndex: "05",
     endCardTitle: "Die ganze Ausstellung",
-    endCardText: "Alle elf Arbeiten in einem Fluss versammeln.",
+    endCardText: "Alle zwölf Arbeiten in einem Fluss versammeln.",
     endCardCta: "Ausstellung öffnen",
   },
   gallery: {
@@ -92,7 +92,7 @@ export const de: Dictionary = {
     title: "Ausgewählte",
     titleAccent: "Arbeiten",
     description:
-      "Elf Arbeiten aus 2026. Jede Karte zeigt eine Fotogalerie, Maße, Materialien, Bestandteile und den Werkpass.",
+      "Zwölf Arbeiten aus 2026. Jede Karte zeigt eine Fotogalerie, Maße, Materialien, Bestandteile und den Werkpass.",
     filterLabel: "Richtung",
     all: "Alle",
     shownPrefix: "Gezeigt",
@@ -435,6 +435,27 @@ export const de: Dictionary = {
         "Trocken mit weichem Pinsel reinigen, die geschützte Oberfläche kann mit leicht feuchtem Tuch abgewischt werden. Stehendes Wasser und Staunässe vermeiden; bei Aufstellung im Freien im Winter in einen trockenen Raum stellen.",
       ]),
       alt: "Pflanzgefäß „Welle“: ein hohes sandfarbenes Pflanzgefäß mit weichen wellenförmigen Rippen und Grün an der Oberseite.",
+    },
+    "milky-drift": {
+      kind: "Panel",
+      title: "Milchdrift",
+      genre: "Abstraktes, strukturiertes Wandpanel",
+      size: "93 × 56 cm",
+      materials:
+        "Strukturpaste (Modelliermasse), Acryl, metallisierte Pigmente, Blattgold und Blattbronze, halbmatter Acryllack; Leinwand mit Sperrholz verstärkt",
+      components: [
+        "Leinwand, rückseitig mit Sperrholz verstärkt",
+        "Relief aus Strukturpaste",
+        "Acryl, metallisierte Pigmente sowie Blattgold und Blattbronze",
+        "Halbmatte Acryllack-Schicht",
+      ],
+      passport: passport([
+        "Ein abstraktes, strukturiertes Panel, inspiriert von Tiefraumbildern des Hubble-Teleskops. Der türkisfarbene Streifen in der Mitte erinnert an leuchtendes interstellares Gas, das sich durch dichte dunkle Wolken bahnt, während goldene und bronzene Akzente wie Sternenstaub wirken. Das Hochformat und der tiefe dunkle Hintergrund sammeln die Komposition um die leuchtende Mitte.",
+        "Mischtechnik: Strukturpaste (Modelliermasse), Acryl, metallisierte Pigmente sowie Blattgold und Blattbronze in Gold- und Bronzetönen. Der Träger ist eine Leinwand, die rückseitig mit aufgeklebtem Sperrholz verstärkt ist; der Abschluss ist ein halbmatter Acryllack. Die Arbeit existiert als Einzelstück (1/1, Original).",
+        "93 × 56 cm (Höhe × Breite), Hochformat. Relief und goldene Akzente fangen das Licht unterschiedlich ein: Gerichtetes Seiten- oder Oberlicht bringt die Textur am besten zur Geltung — Volumen und der Eindruck von Sternenstaub verändern sich je nach Licht im Raum.",
+        "In trockenen Räumen, fern von direkter Feuchtigkeit und Heizkörpern aufstellen. Pflege: weicher Trockenpinsel oder Federstaubwedel, ohne Feuchtigkeit und Reinigungsmittel; beim Bewegen das Relief nicht drücken oder biegen.",
+      ]),
+      alt: "Panel „Milchdrift“ mit türkisfarbenem Streifen und goldenen Akzenten auf dunklem Grund in einem hellen Wohnzimmer-Interieur.",
     },
   },
 };

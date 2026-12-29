@@ -15,7 +15,7 @@ export const sr: Dictionary = {
   seo: {
     title: "B&T Art Studio — radionica ručnog rada",
     description:
-      "Postavka studija B&T Art Studio: svetiljke, slikarstvo i paneli, kameni reljefi i saksije — jedanaest radova iz 2026.",
+      "Postavka studija B&T Art Studio: svetiljke, slikarstvo i paneli, kameni reljefi i saksije — dvanaest radova iz 2026.",
   },
   brand: {
     name: "B&T Art Studio",
@@ -46,8 +46,8 @@ export const sr: Dictionary = {
     eyebrow: "Radionica ručnog rada · 2026.",
     titleTop: "Ručna",
     titleAccent: "tekstura",
-    lead: "Svetiljke, slikarstvo, kameni reljefi i saksije. Jedanaest radova sastavljenih ručno od materijala koji čuva trag alata.",
-    meta: ["11 radova", "4 pravca", "2026."],
+    lead: "Svetiljke, slikarstvo, kameni reljefi i saksije. Dvanaest radova sastavljenih ručno od materijala koji čuva trag alata.",
+    meta: ["12 radova", "4 pravca", "2026."],
     ctaGallery: "Pogledaj postavku",
     ctaVideo: "Video radova",
     featuredLabel: "02 — Panel „Emocija“, 2026.",
@@ -70,7 +70,7 @@ export const sr: Dictionary = {
       },
       {
         title: "Postavka",
-        text: "Jedanaest radova u četiri pravca: od svetlosti i slikarstva do kamenih reljefa i saksija.",
+        text: "Dvanaest radova u četiri pravca: od svetlosti i slikarstva do kamenih reljefa i saksija.",
       },
     ],
   },
@@ -84,7 +84,7 @@ export const sr: Dictionary = {
     openHint: "Prikaži u postavci",
     endCardIndex: "05",
     endCardTitle: "Cela postavka",
-    endCardText: "Sakupite svih jedanaest radova u jedan niz.",
+    endCardText: "Sakupite svih dvanaest radova u jedan niz.",
     endCardCta: "Otvori postavku",
   },
   gallery: {
@@ -92,7 +92,7 @@ export const sr: Dictionary = {
     title: "Izabrani",
     titleAccent: "radovi",
     description:
-      "Jedanaest radova iz 2026. U kartici — galerija fotografija, dimenzije, materijali, sastavni delovi i pasoš rada.",
+      "Dvanaest radova iz 2026. U kartici — galerija fotografija, dimenzije, materijali, sastavni delovi i pasoš rada.",
     filterLabel: "Pravac",
     all: "Svi",
     shownPrefix: "Prikazano",
@@ -436,6 +436,27 @@ export const sr: Dictionary = {
         "Suvo čišćenje mekom četkom, zaštićena površina može se brisati blago vlažnom krpom. Ne dozvoliti zadržavanje vode i prekomernu vlažnost zemljišta; pri spoljnom postavljanju zimi preneti u suvu prostoriju.",
       ]),
       alt: "Saksija „Talas“: visoka peščana saksija sa glatkim talasastim rebrima i zelenilom na vrhu.",
+    },
+    "milky-drift": {
+      kind: "Panel",
+      title: "Mlečnost",
+      genre: "Interijerni reljefni panel · apstrakcija",
+      size: "93 × 56 cm",
+      materials:
+        "Strukturna (modelirajuća) pasta, akril, metalizirani pigmenti, listići zlata i bronze, polumatni akrilni lak; platno ojačano šperpločom",
+      components: [
+        "Platno ojačano sa zadnje strane šperpločom",
+        "Reljef od strukturne paste",
+        "Akril, metalizirani pigmenti i listići zlata i bronze",
+        "Polumatni akrilni lak",
+      ],
+      passport: passport([
+        "Apstraktni reljefni panel inspirisan snimcima dubokog svemira teleskopa „Habbl“. Tirkizna traka u centru podseća na svetleći međuzvezdani gas koji se probija kroz guste tamne oblake, a zlatni i bronzani akcenti — na zvezdanu prašinu. Uspravni format i duboka tamna pozadina okupljaju kompoziciju oko svetlećeg centra.",
+        "Mešovita tehnika: strukturna (modelirajuća) pasta, akril, metalizirani pigmenti i listići zlata i bronze. Osnova je platno ojačano sa zadnje strane nalepljenom šperpločom; završni premaz — polumatni akrilni lak. Rad postoji u jednom primerku (1/1, original).",
+        "93 × 56 cm (visina × širina), uspravna orijentacija. Reljef i zlatni akcenti različito hvataju svetlost: za najbolje otkrivanje teksture preporučuje se usmereno bočno ili gornje osvetljenje — volumen i osećaj zvezdane prašine menjaju se u zavisnosti od svetla u prostoriji.",
+        "Postaviti u suve prostorije dalje od direktne vlage i grejnih uređaja. Nega — suva meka četka ili peruška, bez vlage i sredstava za čišćenje; pri pomeranju ne pritiskati i ne savijati reljef.",
+      ]),
+      alt: "Panel „Mlečnost“ sa tirkiznom trakom i zlatnim akcentima na tamnoj podlozi u svetlom enterijeru dnevne sobe.",
     },
   },
 };

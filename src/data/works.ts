@@ -58,6 +58,7 @@ export const workIds = [
   "comet",
   "planter-bowl",
   "planter-wave",
+  "milky-drift",
 ] as const;
 
 export type WorkId = (typeof workIds)[number];
@@ -198,6 +199,17 @@ export const worksBase: WorkBase[] = [
     year: "2026",
     images: workImages("planter-wave", [["01-wave.webp", 735, 919]]),
   },
+  {
+    id: "milky-drift",
+    number: "12",
+    category: "painting",
+    year: "2026",
+    images: workImages("milky-drift", [
+      ["01-living-room.webp", 1152, 864],
+      ["02-bedroom.webp", 1152, 864],
+      ["03-dining-room.webp", 1152, 864],
+    ]),
+  },
 ];
 
 /** Обложка работы (первое изображение). */
@@ -240,6 +252,6 @@ export const fragmentRows: FragmentItem[][] = [
     { workId: "planter-boulder", imageIndex: 0 },
     { workId: "comet", imageIndex: 0 },
     { workId: "cellulose-pendant", imageIndex: 2 },
-    { workId: "planter-bowl", imageIndex: 0 },
+    { workId: "milky-drift", imageIndex: 1 },
   ],
 ];
