@@ -138,6 +138,7 @@ export const worksBase: WorkBase[] = [
     category: "painting",
     year: "2026",
     images: workImages("botanical-triptych", [
+      ["09-restaurant.webp", 1280, 720],
       ["01-monstera.webp", 918, 1280],
       ["02-palm-leaf.webp", 996, 1280],
       ["03-orchid.webp", 960, 1280],
@@ -146,7 +147,6 @@ export const worksBase: WorkBase[] = [
       ["06-bedroom.webp", 1152, 864],
       ["07-cafe.webp", 1280, 720],
       ["08-lounge.webp", 1280, 720],
-      ["09-restaurant.webp", 1280, 720],
       ["10-office.webp", 1280, 720],
     ]),
   },
@@ -243,7 +243,7 @@ export const fragmentRows: FragmentItem[][] = [
   [
     { workId: "emotion", imageIndex: 0 },
     { workId: "cellulose-pendant", imageIndex: 4 },
-    { workId: "botanical-triptych", imageIndex: 4 },
+    { workId: "botanical-triptych", imageIndex: 5 },
     { workId: "planter-wave", imageIndex: 0 },
     { workId: "stone-relief", imageIndex: 0 },
   ],
