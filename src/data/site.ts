@@ -11,13 +11,13 @@ export const contactChannels = [
   },
   {
     id: "whatsapp",
-    href: "https://wa.me/79000000000",
-    handle: "+7 900 000-00-00",
+    href: "https://wa.me/381628633487",
+    handle: "+381 62 863 3487",
   },
   {
     id: "email",
-    href: "mailto:hello@bt-art-studio.example",
-    handle: "hello@bt-art-studio.example",
+    href: "mailto:bt.art.studio1@gmail.com",
+    handle: "bt.art.studio1@gmail.com",
   },
 ] as const;
 
@@ -34,6 +34,12 @@ export const socialLinks = [
     id: "tiktok",
     label: "TikTok",
     href: "https://www.tiktok.com/@bt-art-studio",
+    handle: "@bt-art-studio",
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/bt-art-studio",
     handle: "@bt-art-studio",
   },
   {

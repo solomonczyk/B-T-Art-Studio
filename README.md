@@ -4,7 +4,7 @@
 
 **Прод:** https://bt-art-studio.vercel.app (Vercel-проект `andy-s-projects26/bt-art-studio`, подключён к GitHub — push в `main` запускает автодеплой).
 
-> **Важно:** это демонстрационная версия. Видео, ссылки на YouTube/TikTok/Telegram, телефон и почта — **заглушки**. В футере выводится дисклеймер `dict.footer.demoNotice` («Демо: видео и контакты — заглушки.»), переведённый на все 6 языков. Перед публикацией замените данные в `src/data/site.ts` и при необходимости состав работ в `src/data/works.ts` + `src/i18n/*.ts`.
+> **Важно:** это демонстрационная версия. Видео и ссылки на YouTube/TikTok/Telegram/Instagram — **заглушки**; телефон/WhatsApp (`+381 62 863 3487`) и почта (`bt.art.studio1@gmail.com`) — настоящие. В футере выводится дисклеймер `dict.footer.demoNotice` («Демо: видео и соцсети — заглушки.»), переведённый на все 6 языков. Перед публикацией замените данные в `src/data/site.ts` и при необходимости состав работ в `src/data/works.ts` + `src/i18n/*.ts`.
 
 ## Стек
 
@@ -81,6 +81,7 @@ src/
     gsap.ts                         # регистрация плагинов GSAP
     scroll.ts                       # Lenis, scrollToId, lockScroll/unlockScroll
     utils.ts                        # cn()
+    utm.ts                          # UTM-разметка внешних ссылок (withUtm)
 public/
   works/<work-id>/*.webp            # 37 WebP-изображений 12 работ (q82, max 1600 px, метаданные удалены)
   og.jpg                            # OG-обложка 1200×630
@@ -134,11 +135,38 @@ scripts/
 
 - **Работы.** `src/data/works.ts`: `worksBase` (id, номер, категория, год, `images[]` с шириной/высотой), `workIds`, `categoriesBase` (обложки направлений 4:5), `breakdownBase` (работа и координаты hotspot-точек в процентах), `fragmentRows` (сетка «Фрагментов»: `[workId, imageIndex]`). Тексты работ и паспорта — `dict.works[workId]` во всех 6 словарях.
 - **Локализация новых работ.** Добавьте работу в `workIds`/`worksBase`, затем переведите блок в каждый `src/i18n/<locale>.ts` (TypeScript подскажет недостающие ключи).
-- **Контакты и ссылки.** `src/data/site.ts`: `contactChannels` (Telegram, WhatsApp, e-mail), `socialLinks` (YouTube, TikTok, Telegram), `videoItems` (постеры и ссылки роликов), `navItems`. Сейчас там заглушки (`@bt_art_studio`, `hello@bt-art-studio.example`, `+7 900 000-00-00`).
+- **Контакты и ссылки.** `src/data/site.ts`: `contactChannels` (Telegram, WhatsApp, e-mail), `socialLinks` (YouTube, TikTok, Instagram, Telegram), `videoItems` (постеры и ссылки роликов), `navItems`. Телефон/WhatsApp (`+381 62 863 3487`) и почта (`bt.art.studio1@gmail.com`) — настоящие; ссылки соцсетей (`@bt_art_studio`, `@bt-art-studio`) пока заглушки.
 - **Тексты и заголовки.** `src/i18n/<locale>.ts`. В `manifest.statement` акцентные слова выделяются `*звёздочками*`.
 - **Бренд.** Если меняете название: `brand.name`, `seo.title`, `seo.description`, `hero.stamp` во всех словарях, размер `.footer-wordmark` в `globals.css`, а также `public/og.jpg` и `src/app/icon.svg`.
 - **OG-обложка.** `public/og.jpg` (1200×630) — собрана из `public/works/emotion/01-interior.webp` и SVG-текста бренда.
 - **Цвета, шрифты, анимации.** `src/app/globals.css`: палитра и шрифты в `@theme` (bone, paper, cream, sand, ink, clay, clay-light, olive), утилиты, keyframes, правила `prefers-reduced-motion`.
+
+## Площадки и перелинковка
+
+Сайт — центральный узел микросистемы «Telegram-канал ↔ сайт ↔ YouTube / TikTok / Instagram». Все внешние ссылки живут в одном файле `src/data/site.ts`:
+
+- `contactChannels` — Telegram, WhatsApp, e-mail для блока контактов;
+- `socialLinks` — YouTube, TikTok, Instagram, Telegram (карточка соцсетей и футер);
+- `videoItems` — карточки видео в секции «Видео».
+
+Исходящие ссылки на площадки автоматически получают UTM-метки через `withUtm(href, campaign)` из `src/lib/utm.ts`: `utm_source=site`, `utm_medium=social`, `utm_campaign=<youtube|tiktok|instagram|telegram>`. Так переходы с сайта видны в статистике площадок.
+
+### Обратные ссылки: площадки → сайт
+
+Ссылки на сайт с площадок размечаются `utm_source=<площадка>&utm_medium=<bio|channel|...>&utm_campaign=<...>`:
+
+| Откуда | Куда | Пример ссылки |
+| --- | --- | --- |
+| Telegram-канал (описание / закреп) | сайт | `https://bt-art-studio.vercel.app/ru?utm_source=telegram&utm_medium=channel&utm_campaign=bio` |
+| YouTube (о канале / описание видео) | сайт | `https://bt-art-studio.vercel.app/ru?utm_source=youtube&utm_medium=channel&utm_campaign=about` |
+| TikTok (bio) | сайт | `https://bt-art-studio.vercel.app/ru?utm_source=tiktok&utm_medium=bio&utm_campaign=bio` |
+| Instagram (bio / ссылка в шапке) | сайт | `https://bt-art-studio.vercel.app/ru?utm_source=instagram&utm_medium=bio&utm_campaign=bio` |
+
+Шаблоны описаний (подставить ссылку на сайт и ссылки на остальные площадки):
+
+- **Telegram-канал:** «B&T Art Studio — мастерская ручных работ. Светильники, живопись и панно, стены под камень, подвазонники. Все работы и паспорта — на сайте: `<ссылка>`. Видео — YouTube и TikTok: `<ссылки>`.»
+- **YouTube (о канале):** «B&T Art Studio — мастерская ручных работ. Процесс, детали и работы целиком. Экспозиция и паспорта работ — на сайте: `<ссылка>`.»
+- **TikTok / Instagram (bio):** «B&T Art Studio · ручная работа · работы и паспорта — `<ссылка>`».
 
 ## Анимации и доступность
 

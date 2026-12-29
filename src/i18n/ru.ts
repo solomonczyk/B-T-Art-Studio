@@ -163,7 +163,7 @@ export const ru: Dictionary = {
     titleAccent: "мастерской",
     text: "Для связи используйте любой удобный канал. Сообщения читает мастер.",
     cardTitle: "Каналы и соцсети",
-    cardText: "Видео работ и короткие заметки выходят в YouTube, TikTok и Telegram.",
+    cardText: "Видео работ и короткие заметки выходят в YouTube, TikTok, Instagram и Telegram.",
     socialsLabel: "Соцсети",
     channels: {
       telegram: { label: "Telegram", note: "Сообщение" },
@@ -173,11 +173,12 @@ export const ru: Dictionary = {
     socials: {
       youtube: { note: "Видео работ" },
       tiktok: { note: "Короткие видео" },
+      instagram: { note: "Фото работ" },
       telegram: { note: "Заметки из мастерской" },
     },
   },
   footer: {
-    demoNotice: "Демо: видео и контакты — заглушки.",
+    demoNotice: "Демо: видео и соцсети — заглушки.",
     rights: "Мастерская ручных работ",
     top: "Наверх",
   },

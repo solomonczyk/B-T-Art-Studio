@@ -3,8 +3,16 @@
 import { useRef, type ComponentType, type SVGProps } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { withUtm } from "@/lib/utm";
 import { contactChannels, socialLinks } from "@/data/site";
-import { MailIcon, TelegramIcon, WhatsAppIcon } from "./icons";
+import {
+  InstagramIcon,
+  MailIcon,
+  TelegramIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+  YouTubeIcon,
+} from "./icons";
 import { useI18n } from "./I18nProvider";
 import { RotatingStamp } from "./RotatingStamp";
 
@@ -15,6 +23,16 @@ const channelIcons: Record<
   telegram: TelegramIcon,
   whatsapp: WhatsAppIcon,
   email: MailIcon,
+};
+
+const socialIcons: Record<
+  (typeof socialLinks)[number]["id"],
+  ComponentType<SVGProps<SVGSVGElement>>
+> = {
+  youtube: YouTubeIcon,
+  tiktok: TikTokIcon,
+  instagram: InstagramIcon,
+  telegram: TelegramIcon,
 };
 
 export function Contact() {
@@ -201,17 +219,21 @@ export function Contact() {
               <div className="mt-2 flex flex-col">
                 {socialLinks.map((social) => {
                   const socialCopy = dict.contact.socials[social.id];
+                  const SocialIcon = socialIcons[social.id];
                   return (
                     <a
                       key={social.id}
-                      href={social.href}
+                      href={withUtm(social.href, social.id)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="group flex items-center justify-between gap-4 border-t border-cream/12 py-4 last:border-b"
                     >
                       <span className="min-w-0">
-                        <span className="block font-display text-[1.55rem] leading-none transition-colors duration-300 group-hover:text-clay-light">
-                          {social.label}
+                        <span className="flex items-center gap-2.5">
+                          <SocialIcon className="h-4 w-4 shrink-0 text-clay-light" />
+                          <span className="block font-display text-[1.55rem] leading-none transition-colors duration-300 group-hover:text-clay-light">
+                            {social.label}
+                          </span>
                         </span>
                         <span className="mt-1.5 block truncate font-condensed text-[0.62rem] uppercase tracking-[0.18em] text-cream/45">
                           {social.handle} · {socialCopy.note}

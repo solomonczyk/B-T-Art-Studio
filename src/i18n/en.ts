@@ -163,7 +163,7 @@ export const en: Dictionary = {
     titleAccent: "the studio",
     text: "Use any channel that suits you. The artist reads every message.",
     cardTitle: "Channels and socials",
-    cardText: "Work videos and short notes are published on YouTube, TikTok and Telegram.",
+    cardText: "Work videos and short notes are published on YouTube, TikTok, Instagram and Telegram.",
     socialsLabel: "Socials",
     channels: {
       telegram: { label: "Telegram", note: "Message" },
@@ -173,11 +173,12 @@ export const en: Dictionary = {
     socials: {
       youtube: { note: "Work videos" },
       tiktok: { note: "Short videos" },
+      instagram: { note: "Work photos" },
       telegram: { note: "Notes from the studio" },
     },
   },
   footer: {
-    demoNotice: "Demo: videos and contacts are placeholders.",
+    demoNotice: "Demo: videos and social links are placeholders.",
     rights: "Handmade studio",
     top: "Back to top",
   },

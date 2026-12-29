@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowUp } from "lucide-react";
+import { withUtm } from "@/lib/utm";
 import { navItems, socialLinks } from "@/data/site";
 import { LanguageSwitch } from "./Header";
 import { Logo } from "./Logo";
@@ -56,7 +57,7 @@ export function Footer() {
               {socialLinks.map((social) => (
                 <a
                   key={social.id}
-                  href={social.href}
+                  href={withUtm(social.href, social.id)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline decoration-cream/20 underline-offset-4 transition-colors duration-300 hover:text-cream"

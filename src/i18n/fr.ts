@@ -163,7 +163,7 @@ export const fr: Dictionary = {
     titleAccent: "l’atelier",
     text: "Utilisez le canal qui vous convient. L’atelier lit les messages.",
     cardTitle: "Canaux et réseaux",
-    cardText: "Les vidéos des œuvres et de courtes notes paraissent sur YouTube, TikTok et Telegram.",
+    cardText: "Les vidéos des œuvres et de courtes notes paraissent sur YouTube, TikTok, Instagram et Telegram.",
     socialsLabel: "Réseaux",
     channels: {
       telegram: { label: "Telegram", note: "Message" },
@@ -173,11 +173,12 @@ export const fr: Dictionary = {
     socials: {
       youtube: { note: "Vidéos des œuvres" },
       tiktok: { note: "Vidéos courtes" },
+      instagram: { note: "Photos des œuvres" },
       telegram: { note: "Notes de l’atelier" },
     },
   },
   footer: {
-    demoNotice: "Démo : les vidéos et les contacts sont des exemples.",
+    demoNotice: "Démo : les vidéos et les réseaux sociaux sont des exemples.",
     rights: "Atelier d’objets faits main",
     top: "Vers le haut",
   },

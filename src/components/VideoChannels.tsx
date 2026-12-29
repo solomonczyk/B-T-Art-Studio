@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { ArrowUpRight, Play } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { withUtm } from "@/lib/utm";
 import { videoItems } from "@/data/site";
 import { TikTokIcon, YouTubeIcon } from "./icons";
 import { useI18n } from "./I18nProvider";
@@ -11,8 +12,8 @@ import { useI18n } from "./I18nProvider";
 const youtubeItems = videoItems.filter((item) => item.platform === "youtube");
 const tiktokItems = videoItems.filter((item) => item.platform === "tiktok");
 
-const youtubeHref = youtubeItems[0]?.href ?? "#";
-const tiktokHref = tiktokItems[0]?.href ?? "#";
+const youtubeHref = withUtm(youtubeItems[0]?.href ?? "#", "youtube");
+const tiktokHref = withUtm(tiktokItems[0]?.href ?? "#", "tiktok");
 
 export function VideoChannels() {
   const { dict } = useI18n();
@@ -153,7 +154,7 @@ export function VideoChannels() {
                 return (
                   <a
                     key={item.id}
-                    href={item.href}
+                    href={withUtm(item.href, item.platform)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${dict.ui.openVideo}: ${copy.title} — ${copy.meta}`}
@@ -233,7 +234,7 @@ export function VideoChannels() {
                 return (
                   <a
                     key={item.id}
-                    href={item.href}
+                    href={withUtm(item.href, item.platform)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${dict.ui.openVideo}: ${copy.title} — ${copy.meta}`}

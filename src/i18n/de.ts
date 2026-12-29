@@ -163,7 +163,7 @@ export const de: Dictionary = {
     titleAccent: "der Werkstatt",
     text: "Nutzen Sie den Kanal, der Ihnen passt. Die Nachrichten liest die Werkstatt.",
     cardTitle: "Kanäle und Netzwerke",
-    cardText: "Videos der Arbeiten und kurze Notizen erscheinen auf YouTube, TikTok und Telegram.",
+    cardText: "Videos der Arbeiten und kurze Notizen erscheinen auf YouTube, TikTok, Instagram und Telegram.",
     socialsLabel: "Netzwerke",
     channels: {
       telegram: { label: "Telegram", note: "Nachricht" },
@@ -173,11 +173,12 @@ export const de: Dictionary = {
     socials: {
       youtube: { note: "Videos der Arbeiten" },
       tiktok: { note: "Kurze Videos" },
+      instagram: { note: "Fotos der Arbeiten" },
       telegram: { note: "Notizen aus der Werkstatt" },
     },
   },
   footer: {
-    demoNotice: "Demo: Videos und Kontakte sind Platzhalter.",
+    demoNotice: "Demo: Videos und soziale Netzwerke sind Platzhalter.",
     rights: "Werkstatt für Handarbeit",
     top: "Nach oben",
   },

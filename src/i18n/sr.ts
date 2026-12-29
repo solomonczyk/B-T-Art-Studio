@@ -163,7 +163,7 @@ export const sr: Dictionary = {
     titleAccent: "radionici",
     text: "Za kontakt koristite kanal koji vam odgovara. Poruke čita majstor.",
     cardTitle: "Kanali i mreže",
-    cardText: "Video radova i kratke beleške izlaze na YouTube, TikTok i Telegram.",
+    cardText: "Video radova i kratke beleške izlaze na YouTube, TikTok, Instagram i Telegram.",
     socialsLabel: "Društvene mreže",
     channels: {
       telegram: { label: "Telegram", note: "Poruka" },
@@ -173,11 +173,12 @@ export const sr: Dictionary = {
     socials: {
       youtube: { note: "Video radova" },
       tiktok: { note: "Kratki videozapisi" },
+      instagram: { note: "Fotografije radova" },
       telegram: { note: "Beleške iz radionice" },
     },
   },
   footer: {
-    demoNotice: "Demo: videozapisi i kontakti su privremeni podaci.",
+    demoNotice: "Demo: videozapisi i društvene mreže su privremeni podaci.",
     rights: "Radionica ručnog rada",
     top: "Na vrh",
   },
