@@ -2,14 +2,14 @@
 
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { fragmentRows, worksBase, type WorkId } from "@/data/works";
+import { fragmentRows, worksBase, type FragmentItem } from "@/data/works";
 import { useI18n } from "./I18nProvider";
 
 const workById = new Map(worksBase.map((work) => [work.id, work]));
 
 const ROW_DURATIONS = ["66s", "56s"];
 
-function FragmentGroup({ ids, duplicate = false }: { ids: WorkId[]; duplicate?: boolean }) {
+function FragmentGroup({ items, duplicate = false }: { items: FragmentItem[]; duplicate?: boolean }) {
   const { dict } = useI18n();
 
   return (
@@ -17,18 +17,20 @@ function FragmentGroup({ ids, duplicate = false }: { ids: WorkId[]; duplicate?: 
       className="flex shrink-0 items-center gap-3 pr-3 md:gap-5 md:pr-5"
       aria-hidden={duplicate ? "true" : undefined}
     >
-      {ids.map((id) => {
-        const work = workById.get(id);
+      {items.map(({ workId, imageIndex }) => {
+        const work = workById.get(workId);
         if (!work) return null;
-        const copy = dict.works[id];
+        const copy = dict.works[workId];
+        const image = work.images[imageIndex] ?? work.images[0];
+        const key = `${workId}-${imageIndex}`;
         return (
           <figure
-            key={id}
+            key={key}
             className="relative h-[150px] shrink-0 overflow-hidden rounded-[18px] bg-ink-soft sm:h-[190px] md:h-[220px] md:rounded-[24px] xl:h-[260px]"
-            style={{ aspectRatio: `${work.width} / ${work.height}` }}
+            style={{ aspectRatio: `${image.width} / ${image.height}` }}
           >
             <Image
-              src={work.image}
+              src={image.src}
               alt={duplicate ? "" : `${copy.kind} «${copy.title}»`}
               fill
               sizes="(min-width: 1280px) 360px, (min-width: 768px) 300px, 240px"
@@ -69,7 +71,7 @@ export function Fragments() {
       </div>
 
       <div className="relative mt-10 flex flex-col gap-7 md:mt-14 md:gap-10">
-        {fragmentRows.map((ids, rowIndex) => (
+        {fragmentRows.map((items, rowIndex) => (
           <div
             key={rowIndex}
             className={rowIndex === 0 ? "-rotate-[1.5deg] scale-[1.03]" : "rotate-[1.3deg] scale-[1.03]"}
@@ -83,8 +85,8 @@ export function Fragments() {
                 }
                 style={{ "--fragments-duration": ROW_DURATIONS[rowIndex] ?? "60s" } as CSSProperties}
               >
-                <FragmentGroup ids={ids} />
-                <FragmentGroup ids={ids} duplicate />
+                <FragmentGroup items={items} />
+                <FragmentGroup items={items} duplicate />
               </div>
             </div>
           </div>

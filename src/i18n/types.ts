@@ -2,6 +2,11 @@ import type { ContactChannelId, SocialId, VideoItemId } from "@/data/site";
 import type { CategoryId, HotspotId, WorkId } from "@/data/works";
 import type { Locale } from "./config";
 
+export interface PassportSection {
+  title: string;
+  text: string;
+}
+
 export interface WorkCopy {
   kind: string;
   title: string;
@@ -9,7 +14,8 @@ export interface WorkCopy {
   size: string;
   materials: string;
   components: string[];
-  description: string;
+  /** Паспорт работы: 4 блока с одинаковыми заголовками. */
+  passport: PassportSection[];
   alt: string;
 }
 
@@ -45,6 +51,9 @@ export interface Dictionary {
     openWork: string;
     openVideo: string;
     scroll: string;
+    photos: string;
+    prevImage: string;
+    nextImage: string;
   };
   hero: {
     eyebrow: string;
@@ -87,6 +96,7 @@ export interface Dictionary {
     shownPrefix: string;
     modal: {
       about: string;
+      passport: string;
       size: string;
       materials: string;
       components: string;

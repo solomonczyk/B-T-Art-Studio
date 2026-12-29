@@ -1,11 +1,21 @@
-import type { Dictionary } from "./types";
+import type { Dictionary, PassportSection } from "./types";
+
+const passportTitles = [
+  "Concept and character",
+  "Materials and technique",
+  "Dimensions and features",
+  "Care and nuances",
+] as const;
+
+const passport = (texts: [string, string, string, string]): PassportSection[] =>
+  texts.map((text, index) => ({ title: passportTitles[index], text }));
 
 export const en: Dictionary = {
   locale: "en",
   seo: {
     title: "B&T Art Studio — handmade studio",
     description:
-      "Exhibition of the B&T Art Studio: chandeliers, paintings, stone walls and planters made from textured materials.",
+      "Exhibition of B&T Art Studio: lighting, paintings and panels, stone reliefs and planters — eleven works from 2026.",
   },
   brand: {
     name: "B&T Art Studio",
@@ -28,36 +38,39 @@ export const en: Dictionary = {
     openWork: "Open work card",
     openVideo: "Watch video",
     scroll: "Scroll down",
+    photos: "photos",
+    prevImage: "Previous photo",
+    nextImage: "Next photo",
   },
   hero: {
-    eyebrow: "Handmade studio · 2024—2026",
+    eyebrow: "Handmade studio · 2026",
     titleTop: "Handmade",
     titleAccent: "texture",
-    lead: "Chandeliers, paintings, stone walls and planters. Pieces assembled by hand from materials that keep the trace of the tool.",
-    meta: ["10 works", "4 directions", "2024—2026"],
+    lead: "Lighting, painting, stone reliefs and planters. Eleven works assembled by hand from material that keeps the trace of the tool.",
+    meta: ["11 works", "4 directions", "2026"],
     ctaGallery: "View the exhibition",
-    ctaVideo: "Studio videos",
-    featuredLabel: "01 — Chandelier “Tectonics”, 2026",
+    ctaVideo: "Work videos",
+    featuredLabel: "02 — Panel “Emotion”, 2026",
     stamp: "HANDMADE · B&T ART STUDIO · ",
   },
   ticker: ["Lighting", "Painting", "Stone walls", "Planters", "Handmade texture"],
   manifest: {
     label: "00 — About the studio",
     statement:
-      "The studio works with volume, *texture* and *light*. Foam, plaster, metal and pigment become chandeliers, panels and canvases — *layer by layer*.",
+      "The studio works with volume, *texture* and *light*. Foam, cellulose, plaster, metal and pigment become lighting, panels and planters — *layer by layer*.",
     note: "No surface here is accidental: every relief, cut and brushstroke is left as the hand made it.",
     columns: [
       {
         title: "Material",
-        text: "Foam, plaster, metal, wood, canvas and pigment. The base decides how the form will behave.",
+        text: "Cellulose, foam, plaster, tile adhesive, metal, wood, canvas and pigment. The base determines how the form behaves.",
       },
       {
         title: "Craft",
-        text: "Cutting, moulding, plastering, sanding and painting. Tool marks remain part of the work.",
+        text: "Cutting, forming, reinforcing, sculpting texture and painting. Tool marks remain part of the work.",
       },
       {
         title: "Exhibition",
-        text: "Ten works across four directions, shown as a single flow: from light to painting and back.",
+        text: "Eleven works in four directions: from light and painting to stone reliefs and planters.",
       },
     ],
   },
@@ -66,12 +79,12 @@ export const en: Dictionary = {
     title: "Four",
     titleAccent: "directions",
     description:
-      "From chandeliers to wall reliefs. Each direction has its own material, scale and way of working with the surface.",
-    hint: "Scroll down — the line moves sideways",
+      "From lighting to planters. Each direction has its own material, scale and way of working with the surface.",
+    hint: "Scroll down — the ribbon moves sideways",
     openHint: "Show in the exhibition",
     endCardIndex: "05",
-    endCardTitle: "The full exhibition",
-    endCardText: "Bring all ten works together in one flow.",
+    endCardTitle: "The whole exhibition",
+    endCardText: "Gather all works into a single stream.",
     endCardCta: "Open the exhibition",
   },
   gallery: {
@@ -79,13 +92,14 @@ export const en: Dictionary = {
     title: "Selected",
     titleAccent: "works",
     description:
-      "Ten works from 2024 to 2026. Open a card to see dimensions, materials, components and a description.",
+      "Eleven works from 2026. Each card holds a photo gallery, dimensions, materials, components and the work’s passport.",
     filterLabel: "Direction",
     all: "All",
-    shownPrefix: "Showing",
+    shownPrefix: "Shown",
     modal: {
       about: "About the work",
-      size: "Dimensions",
+      passport: "Work passport",
+      size: "Size",
       materials: "Materials",
       components: "Components",
       genre: "Genre",
@@ -95,28 +109,28 @@ export const en: Dictionary = {
   },
   breakdown: {
     label: "03 — Work breakdown",
-    title: "How it is built",
-    titleAccent: "“Tectonics”",
-    lead: "The chandelier is made of four key parts. Click a point on the image or pick a component from the list.",
-    hint: "Click the points on the image",
-    listLabel: "Components",
-    caption: "Chandelier “Tectonics” · 2026",
+    title: "Anatomy of",
+    titleAccent: "“Emotion”",
+    lead: "The panel is built from four key elements. Tap a point on the image or choose an item from the list.",
+    hint: "Tap the points on the image",
+    listLabel: "Key elements",
+    caption: "Panel “Emotion” · 2026",
     hotspots: {
-      axis: {
-        title: "Light axis",
-        text: "Three warm spheres on one vertical: the upper one sits at the heart of the petals, the lower one hangs on its own drop. Light passes through matte shades and gathers into a soft pool.",
+      wave: {
+        title: "Radial wave",
+        text: "An off-centre vanishing point just above the middle holds the composition together: sharp ridges radiate in every direction and freeze in deep, multi-layered relief. As the light changes, shadows inside the wave come alive and change the work’s tone.",
       },
-      petals: {
-        title: "Petals",
-        text: "Eight moulded plates fan out from the axis. The veins are cut and aged by hand, so every petal carries a different pattern.",
+      temperature: {
+        title: "Clash of temperatures",
+        text: "Fiery yellow-orange crests cut into cool fields of blue, indigo and muted turquoise. The contrast between warm and cold drives the panel’s drama and keeps the eye moving.",
       },
-      suspension: {
-        title: "Suspension",
-        text: "Two thin steel cables meet at the ceiling cup. The assembly carries the structure and sets the hanging height.",
+      edge: {
+        title: "Fractured edge",
+        text: "The panel’s edges are deliberately uneven and break out of the flat plane of the base. They free the work from the convention of flat canvas and give the impulse physical weight and volume.",
       },
-      lower: {
-        title: "Lower tier",
-        text: "Three spheres at different heights continue the axis downward. They cast warm light beneath the chandelier and balance the large petals.",
+      frame: {
+        title: "Shadow box frame",
+        text: "A 3.5 cm deep wooden shadow box frame protects the relief on all sides, adds shadows along the perimeter and lets the work hang straight away.",
       },
     },
   },
@@ -129,27 +143,27 @@ export const en: Dictionary = {
     title: "Works",
     titleAccent: "in motion",
     description:
-      "Filming from the studio and short videos: assembling lights, foam reliefs and paintings in close-up.",
+      "Workshop footage and short videos: assembling lights, foam reliefs and painting close up.",
     youtubeLabel: "YouTube",
-    youtubeNote: "Studio videos",
+    youtubeNote: "Work videos",
     youtubeCta: "Watch on YouTube",
     tiktokLabel: "TikTok",
     tiktokNote: "Short videos",
     tiktokCta: "Watch on TikTok",
     items: {
-      y1: { title: "Assembling “Meridian”", meta: "YouTube · studio video" },
-      y2: { title: "Relief of “The Cliff”: from block to texture", meta: "YouTube · studio video" },
-      t1: { title: "Layers of “Halo”", meta: "TikTok · short video" },
-      t2: { title: "“Strata” texture in close-up", meta: "TikTok · short video" },
+      y1: { title: "Assembling the cellulose pendant light", meta: "YouTube · work video" },
+      y2: { title: "Stone relief: reinforcing and texture", meta: "YouTube · work video" },
+      t1: { title: "“Emotion” texture close up", meta: "TikTok · short video" },
+      t2: { title: "Botanical triptych in the bedroom", meta: "TikTok · short video" },
     },
   },
   contact: {
     label: "05 — Contact",
     title: "Write to",
     titleAccent: "the studio",
-    text: "Use any channel that suits you. The maker reads the messages.",
+    text: "Use any channel that suits you. The artist reads every message.",
     cardTitle: "Channels and socials",
-    cardText: "Studio videos and short notes appear on YouTube, TikTok and Telegram.",
+    cardText: "Work videos and short notes are published on YouTube, TikTok and Telegram.",
     socialsLabel: "Socials",
     channels: {
       telegram: { label: "Telegram", note: "Message" },
@@ -157,195 +171,271 @@ export const en: Dictionary = {
       email: { label: "Email", note: "Letter" },
     },
     socials: {
-      youtube: { note: "Studio videos" },
+      youtube: { note: "Work videos" },
       tiktok: { note: "Short videos" },
       telegram: { note: "Notes from the studio" },
     },
   },
   footer: {
-    demoNotice:
-      "Demo version: work titles, images, videos and contacts are placeholders.",
+    demoNotice: "Demo: videos and contacts are placeholders.",
     rights: "Handmade studio",
     top: "Back to top",
   },
   categories: {
     light: {
       label: "Lighting",
-      description: "Pendant chandeliers in which petals, rings and layers gather warm light.",
+      description:
+        "Pendant lights with hand-formed shades: cellulose pulp, an uneven edge and warm light.",
     },
     painting: {
       label: "Painting",
-      description: "Abstract canvases: colour, rhythm and line built from several layers of pigment.",
+      description: "Painting and relief panels: colour, texture and volume built up layer by layer.",
     },
     walls: {
       label: "Stone walls",
-      description: "Relief panels made of foam with the texture of stone, clay and slate.",
+      description:
+        "Stone reliefs for walls: foam, reinforcing mesh and tile adhesive shaped like stone.",
     },
     planters: {
       label: "Planters",
-      description: "Bold foam forms: a light base with a stone-like surface.",
+      description:
+        "Planters made with the stone-relief technique: a light base and hand-sculpted stone on a small scale.",
     },
   },
   works: {
-    tektonika: {
-      kind: "Chandelier",
-      title: "Tectonics",
-      genre: "Spatial light fixture",
-      size: "Ø 980 × 1 260 mm",
-      materials: "Moulded plastic, plaster, quartz sand, metal",
+    "cellulose-pendant": {
+      kind: "Pendant light",
+      title: "Cellulose pendant light",
+      genre: "Pendant light",
+      size: "Not fixed",
+      materials:
+        "Moulded cellulose pulp from egg cartons with PVA binder, acrylic paints and pigments, protective varnish, lamp holder, pendant cable, ceiling mount",
       components: [
-        "Eight moulded petals",
-        "Six matte shades",
-        "Metal frame and cables",
-        "Ceiling cup",
+        "Hand-formed cellulose pulp shade",
+        "Hand-tinted inner and outer surfaces",
+        "Lamp holder and pendant cable",
+        "Ceiling cup and mount",
       ],
-      description:
-        "A pendant chandelier built around a light axis. Eight petals fan outward to reveal three upper and three lower shades; each petal is finished by hand.",
-      alt: "Chandelier “Tectonics”: eight textured petals fan out from a light axis with six warm spheres.",
+      passport: passport([
+        "A pendant light with an organic shade made from recycled cellulose that resembles natural stone, bark or weathered relief. Hand forming gives it an uneven edge and a tactile surface, so every piece is unique. Switched off, it works as a sculptural accent; switched on, it reveals the inner relief and glows with warm, soft light without harsh edges.",
+        "The shade is hand-formed from cellulose pulp based on egg cartons and a PVA binder. Inner and outer surfaces are tinted with acrylic paints and pigments and sealed with protective varnish; some versions use patina and metallic finishes. The electrical part consists of a lamp holder, pendant cable and ceiling cup.",
+        "Size and geometry are not fixed: dome, hemisphere or an elongated linear body, with a smooth, wavy or torn edge. The shade is ultralight compared with ceramic or concrete; light is directed downward with soft side illumination of the texture. Suitable for a single pendant, a cascade or a group above a table.",
+        "Cellulose and PVA require low-heat warm-spectrum LED bulbs only (around 2200–3000 K): incandescent and halogen lamps overheat the shade. Clean with a soft dry brush or a vacuum on minimum power, never soak or use solvents. Use in dry rooms with normal humidity; installation and electrical safety checks are carried out by a specialist.",
+      ]),
+      alt: "Pendant light with a textured domed cellulose shade: light outer surface with an uneven edge and a warm golden glow inside.",
     },
-    utes: {
+    emotion: {
       kind: "Panel",
-      title: "The Cliff",
-      genre: "Relief panel",
-      size: "1 800 × 1 200 × 110 mm",
-      materials: "Foam, plaster, quartz sand, acrylic, pigments",
+      title: "Emotion",
+      genre: "Sculptural painting",
+      size: "54 × 39 × 3.5 cm",
+      materials:
+        "Artist’s mineral-polymer relief paste, reinforced gypsum board, acrylic, protective varnish, wooden shadow box frame",
       components: [
-        "Eight vertical ridges",
-        "Two rounded blocks",
-        "Foam base",
-        "Sanded plaster layer",
+        "Reinforced gypsum board",
+        "Multi-layered mineral-polymer relief paste",
+        "Acrylic painting and protective varnish",
+        "Wooden shadow box frame",
       ],
-      description:
-        "A relief panel with vertical ridges and two rounded blocks at its base. Each element is cut from foam, coated in plaster and sand, and tinted to resemble pale sandstone.",
-      alt: "Panel “The Cliff”: vertical sandstone ridges and two rounded blocks at the base.",
+      passport: passport([
+        "A tactile abstract piece at the intersection of sculpture and painting, capturing a moment of pure inner impulse. The composition is built around an off-centre vanishing point from which a sharp radial wave spreads in all directions, frozen in deep multi-layered relief. The drama comes from a clash of temperatures: fiery yellow-orange crests cut into the dense depth of indigo and muted turquoise.",
+        "Mixed media: artist’s mineral-polymer relief paste on reinforced gypsum board, acrylic and protective varnish. The work is set in a wooden shadow box frame and ready to hang. A unique original, one of one.",
+        "54 × 39 × 3.5 cm including the frame depth. Deliberately fractured edges break out of the flat plane of the base and give the feeling physical weight; as ambient light shifts, shadows inside the relief come alive, making the piece sound different — from a burst of expression to a quiet afterimage.",
+        "Dry cleaning only: a soft brush or dry microfibre without pressure. Keep away from moisture, direct sunlight and heat; the protruding relief is fragile. When moving the work, hold the shadow box frame, not the paste.",
+      ]),
+      alt: "Panel “Emotion” on a living room wall: embossed fiery yellow-orange rays radiate from the centre across a dark blue-turquoise field.",
     },
-    "sloi-tishiny": {
-      kind: "Painting",
-      title: "Layers of Silence",
-      genre: "Abstract painting",
-      size: "900 × 1 150 mm",
-      materials: "Canvas, acrylic, filler, pigment",
+    "stone-relief": {
+      kind: "Panel",
+      title: "Stone relief",
+      genre: "Wall bas-relief",
+      size: "Not fixed · depth 30–250 mm",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, gypsum and cement mixes, decorative plaster, acrylic, mineral pigments, protective coating",
       components: [
-        "Single canvas",
-        "Three layers of paint",
-        "Textured palette-knife strokes",
-        "Primed canvas edge",
+        "Lightweight base with a shaping volume",
+        "Reinforcing mesh in deep overhang zones",
+        "Sculptural layer of tile adhesive and mineral mixes",
+        "Multi-layer tinting and protective coating",
       ],
-      description:
-        "The work is built on a slow alternation of warm and cool bands. Paint is laid in broad strokes, with areas of primer left visible between the layers.",
-      alt: "Painting “Layers of Silence”: warm ochre and terracotta bands on a grey-beige ground.",
+      passport: passport([
+        "A decorative relief that echoes the texture of rock formations, faults and weathered stone. The work is made by hand, so the pattern of cracks, the depth of ledges and the transitions of shadow never repeat. Its task is to bring volume, tactility and a sense of natural monumentality into an interior while staying visually light, especially with concealed lighting.",
+        "The volume is formed from foam and combined lightweight fillers; reinforcing mesh and a sculptural layer of high-grip tile adhesive, gypsum and cement mixes and decorative plasters are applied on top. The finish is a multi-layer hand tinting with acrylic and mineral pigments, patination and a matte protective coating.",
+        "Size is not fixed: the relief is built to the geometry of a wall or a separate panel, with protrusions from 30 to 250 mm deep. The palette ranges from pale limestone and sand tones to graphite, basalt and terracotta. The construction allows concealed LED lighting channels and niches to be planned in advance.",
+        "Dust with a soft brush or a vacuum; protected surfaces may be wiped lightly with a damp cloth without abrasives or harsh chemicals. For bathrooms and spa areas a strengthened water-repellent impregnation is applied. Once fully dry, the material is odourless and does not shed dust.",
+      ]),
+      alt: "Stone relief in a niche with warm backlight: voluminous ledges and cracks resembling weathered rock.",
     },
-    opora: {
+    "planter-slab": {
       kind: "Planter",
-      title: "Support",
-      genre: "Floor planter",
-      size: "420 × 420 × 560 mm",
-      materials: "Foam, plaster, quartz sand, acrylic",
+      title: "Slab",
+      genre: "Block planter",
+      size: "Not fixed",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, decorative mineral mixes, acrylic, pigments, protective coating",
       components: [
         "Foam body",
-        "Concealed inner vessel",
-        "Plaster layer in pale stone",
-        "Hand-cut cracks and chips",
+        "Reinforcing mesh",
+        "Sculptural layer of tile adhesive with layered stone texture",
+        "Concealed inner container with drainage",
+        "Protective coating",
       ],
-      description:
-        "A planter shaped as a tall bowl on a solid base. The foam body is coated in plaster to resemble pale stone, while the inner vessel stays hidden.",
-      alt: "Planter “Support”: a tall pale sand-coloured body with relief cracks and a terracotta pot with branches inside.",
+      passport: passport([
+        "A low, elongated block planter built from horizontal stone slabs. The layered texture of faults and chips resembles exposed rock; the form anchors a parterre or terrace line and works as a sculptural object in its own right.",
+        "The same technique as the stone reliefs, but on a small scale: a foam body, reinforcing mesh and a sculptural layer of tile adhesive with a decorative artificial-stone texture. Layers and cracks are worked by hand, then the surface is tinted with acrylic and mineral pigments and sealed with a protective coat.",
+        "Size and proportions are not fixed: the form follows the task, from a low garden block to an elongated planter. The foam base keeps the construction light, and a concealed container with drainage sits inside.",
+        "Dust with a soft dry brush; the protected surface may be wiped with a slightly damp cloth without abrasives. Avoid standing water on the surface and waterlogged soil; outdoors, move the planter to a dry room for the winter.",
+      ]),
+      alt: "Planter “Slab”: a low grey block with layered stone texture and deep cracks.",
     },
-    meridian: {
-      kind: "Chandelier",
-      title: "Meridian",
-      genre: "Pendant light",
-      size: "1 100 × 140 × 520 mm",
-      materials: "Moulded plastic, plaster, quartz sand, metal",
+    "botanical-triptych": {
+      kind: "Triptych",
+      title: "Botanical triptych",
+      genre: "Set of relief 3D panels",
+      size: "3 panels · 40 × 60 cm each",
+      materials: "Pine, cork, metal, designer cardboard, acrylic paints, varnish",
       components: [
-        "Elongated plaster body",
-        "Two steel cables",
-        "Light line along the lower edge",
-        "Ceiling mounts",
+        "“Monstera” panel",
+        "“Palm leaf” panel",
+        "“Cymbidium orchid” panel",
+        "Metal armature of leaves and flowers",
+        "Thin pine frames",
       ],
-      description:
-        "A horizontal light bar suspended on two cables. Light falls in a soft band, while by day the plaster body reads as a relief.",
-      alt: "Chandelier “Meridian”: an elongated glowing bar on two thin cables above a table.",
+      passport: passport([
+        "A set of three textured relief panels with tropical motifs: monstera leaves, a palm leaf and a cymbidium orchid. Every element is made by hand and artistically painted; the three-dimensional leaves and flowers cast shadows, so the panels change throughout the day with the light.",
+        "Mixed media: pine, cork, designer cardboard, metal armature and acrylic painting with protective varnish. Leaves and flowers on the metal armature can bend slightly to alter the relief; thin pine frames unite the three panels into a single set. The work exists as a single copy.",
+        "Three panels, 40 × 60 cm each, in thin frames. The panels can be hung vertically or horizontally, forming 4–6 different compositions; in an interior the set can be completed with a deep frame and a built-in LED module, turning the panels into a light object.",
+        "Dust with a soft brush or microfibre cloth; keep away from moisture, direct sunlight and heat. The relief leaves and flowers are fragile — when moving a panel, hold it by the frame, not by the protruding elements.",
+      ]),
+      alt: "Botanical triptych: three relief panels with golden monstera and palm leaves and an orchid in thin frames.",
     },
-    "severny-veter": {
-      kind: "Painting",
-      title: "North Wind",
-      genre: "Abstract painting",
-      size: "1 200 × 900 mm",
-      materials: "Canvas, acrylic, palette knife, pigment, oak frame",
-      components: [
-        "Single canvas",
-        "Six layers of acrylic",
-        "Diagonal palette-knife strokes",
-        "Ochre glazes",
-      ],
-      description:
-        "An abstract composition in cool blue and teal tones. Pale diagonal strokes cut through dark waves, while ochre and terracotta accents hold the movement together.",
-      alt: "Painting “North Wind”: blue-teal waves crossed by pale diagonal strokes with ochre accents.",
-    },
-    grot: {
+    "planter-boulder": {
       kind: "Planter",
-      title: "Grotto",
-      genre: "Bowl planter",
-      size: "460 × 460 × 280 mm",
-      materials: "Foam, plaster, quartz sand, acrylic",
+      title: "Boulder",
+      genre: "Floor planter",
+      size: "Not fixed",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, decorative mineral mixes, acrylic, pigments, protective coating",
       components: [
-        "Rounded foam body",
-        "Concealed inner vessel",
-        "Textured pale stone finish",
-        "Hand tinting",
+        "Foam body",
+        "Reinforcing mesh",
+        "Sculptural layer of tile adhesive with fractured stone texture",
+        "Concealed inner container with drainage",
+        "Protective coating",
       ],
-      description:
-        "A low, rounded bowl planter. The foam body is coated in textured plaster with cracks and chips, and the rim is left deliberately uneven.",
-      alt: "Planter “Grotto”: a rounded pale bowl holding large green leaves.",
+      passport: passport([
+        "A planter shaped like a large split boulder with deep cracks and chips. The warm sandstone tone contrasts with the greenery of a conifer; the piece builds a terrace or entrance composition and reads as a natural find rather than a container.",
+        "The foam base is reinforced with mesh and coated with tile adhesive; the artificial stone texture with fractures and veins is formed by hand. The finish is a multi-layer tinting with acrylic and mineral pigments to a warm sandstone tone and a matte protective coating.",
+        "Size is not fixed: proportions and crack depth are chosen for the plant and the scale of the space. The construction is light yet visually massive; inside is a concealed container with drainage.",
+        "Dust with a soft brush, and wipe protected surfaces with a slightly damp cloth without abrasives. Keep drainage clear and avoid standing water; when placed outdoors, move the planter to a dry room for the winter.",
+      ]),
+      alt: "Planter “Boulder”: a split sandstone boulder with cracks, holding a conifer tree.",
     },
-    plast: {
-      kind: "Panel",
-      title: "Strata",
-      genre: "Relief panel",
-      size: "900 × 1 500 × 80 mm",
-      materials: "Foam, plaster, quartz sand, acrylic, pigments",
-      components: [
-        "Foam base",
-        "Twelve horizontal layers",
-        "Sanded plaster layer",
-        "Acrylic tinting",
-      ],
-      description:
-        "A relief panel built from horizontal layers. Pale, terracotta and grey bands alternate like rock strata, with cracks and chips cut by hand.",
-      alt: "Panel “Strata”: horizontal layers of pale stone, terracotta and grey slate.",
-    },
-    oreol: {
-      kind: "Chandelier",
-      title: "Halo",
-      genre: "Ring light",
-      size: "Ø 1 060 × 1 320 mm",
-      materials: "Moulded ring, plaster, metal, acrylic",
-      components: [
-        "Moulded ring body",
-        "Grooved plaster rim",
-        "Seven globe shades on drops",
-        "Two steel cables",
-      ],
-      description:
-        "A ring chandelier with a broad textured rim. Warm light runs along the inner edge of the ring, while seven spheres at different heights carry the form downward.",
-      alt: "Chandelier “Halo”: a broad textured ring with warm light and seven spheres hanging on drops.",
-    },
-    "liniya-berega": {
+    "bottom-of-the-universe": {
       kind: "Painting",
-      title: "Shoreline",
-      genre: "Abstract landscape",
-      size: "1 000 × 700 mm",
-      materials: "Canvas, acrylic, pigment, oak frame",
+      title: "At the Bottom of the Universe",
+      genre: "Abstract painting",
+      size: "30 × 40 cm",
+      materials: "Canvas, acrylic, mixed media, protective varnish",
       components: [
-        "Single canvas",
-        "Five layers of paint",
-        "Palette-knife strokes",
-        "Oak float frame",
+        "Canvas on stretcher",
+        "Acrylic and raised brushstrokes",
+        "Dot painting and splashes",
+        "Protective varnish",
       ],
-      description:
-        "A minimal shoreline: pale sky, a grey-teal band of sea, a sandy spit and a thin terracotta line of surf.",
-      alt: "Painting “Shoreline”: pale sky, teal sea, sandy shore and a terracotta surf line in an oak frame.",
+      passport: passport([
+        "An abstract composition resembling a map of another world: turquoise and deep blue streams collide with fiery red and yellow vortices, white splashes and a scattering of black and white dots. The canvas can be hung horizontally or vertically — changing the orientation changes the pattern and the focal point of the composition.",
+        "Canvas, acrylic, mixed media. Paint is applied with brush and palette knife, combined with raised strokes, splashes and dot painting; the texture rises above the canvas surface in places. Finish — protective varnish.",
+        "30 × 40 cm. Displayed without a frame or in a thin frame; the dense texture and saturated colour make the work an accent on a light or dark wall. Orientation — horizontal or vertical.",
+        "Dust with a soft dry brush or dry microfibre, without moisture or cleaning products. Keep away from direct sunlight and heat; do not press the raised texture when transporting.",
+      ]),
+      alt: "Painting “At the Bottom of the Universe”: turquoise, blue, fiery red and yellow streams with white splashes and black dots.",
+    },
+    "planter-monolith": {
+      kind: "Planter",
+      title: "Monolith",
+      genre: "Floor planter",
+      size: "Not fixed",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, decorative mineral mixes, acrylic, pigments, protective coating",
+      components: [
+        "Foam body",
+        "Reinforcing mesh",
+        "Sculptural layer of tile adhesive with chipped stone texture",
+        "Concealed inner container with drainage",
+        "Protective coating",
+      ],
+      passport: passport([
+        "A square monolith planter with the rough chipped surface of pale stone. The open geometry of the cube and deep cracks along the edges recall a block quarried from rock; succulents and trailing shoots soften the strict form.",
+        "The foam body is reinforced with mesh and coated with tile adhesive; large chips, cracks and irregularities of the artificial stone are formed by hand. Tinted with acrylic and mineral pigments to pale limestone, finished with a matte protective coat.",
+        "Size is not fixed: the version shown is a tall square block designed for several plants. The light foam base is completed with a reinforcing layer and a concealed inner container with drainage.",
+        "Dust with a soft brush; the protected surface may be wiped with a slightly damp cloth. Succulents need moderate watering and good drainage, with no standing water; outdoors, move the planter to a dry room for the winter.",
+      ]),
+      alt: "Planter “Monolith”: a square pale stone block with cracks, planted with succulents and trailing shoots.",
+    },
+    comet: {
+      kind: "Painting",
+      title: "Comet",
+      genre: "Abstract painting",
+      size: "30 × 40 cm",
+      materials: "Canvas, acrylic, mixed media, protective varnish",
+      components: [
+        "Canvas on stretcher",
+        "Impasto strokes and scratched grooves",
+        "Golden splashes and accents",
+        "Protective varnish",
+      ],
+      passport: passport([
+        "An explosive abstraction in which golden rays fly out from a dark centre, cutting through a turquoise-blue field and a pink-red stream. The composition is built on the contrast between cold sky and a warm trail, recalling a comet frozen at the moment of its flash.",
+        "Canvas, acrylic, mixed media. Dense impasto texture, scratched grooves and golden splashes; strokes are layered with a palette knife and brush. Finish — protective varnish.",
+        "30 × 40 cm, vertical format. The texture and golden accents read differently in daylight and warm artificial light; the work needs no frame.",
+        "Dust with a soft dry brush or dry microfibre, without moisture or solvents. Keep away from direct sunlight and heat; do not press the raised texture when transporting.",
+      ]),
+      alt: "Painting “Comet”: golden rays and black veins radiate from the centre across a turquoise-blue and pink-red field.",
+    },
+    "planter-bowl": {
+      kind: "Planter",
+      title: "Bowl",
+      genre: "Bowl planter",
+      size: "Not fixed",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, decorative mineral mixes, acrylic, pigments, protective coating",
+      components: [
+        "Foam body",
+        "Reinforcing mesh",
+        "Sculptural layer of tile adhesive with warm stone texture",
+        "Concealed inner container with drainage",
+        "Protective coating",
+      ],
+      passport: passport([
+        "A rounded bowl planter resembling a large river stone or a stone mortar. The calm, enclosed form with a textured surface in warm stone gathers the space around it and looks especially good with trees and shrubs.",
+        "The foam base is reinforced with mesh and coated with tile adhesive; speckles, chips and roughness of the artificial stone are created by hand. Finish — multi-layer tinting with acrylic and mineral pigments to warm sandstone and a matte protective coating.",
+        "Size is not fixed: the bowl can be low and wide or tall and compact — proportions follow the plant’s root system. The inner container is concealed and drainage is provided.",
+        "Dust with a soft dry brush; the protected surface may be wiped with a slightly damp cloth without abrasives. Keep drainage clear and avoid standing water; outdoors, move the planter to a dry room for the winter.",
+      ]),
+      alt: "Planter “Bowl”: a rounded textured warm-toned stone with an olive tree in a courtyard.",
+    },
+    "planter-wave": {
+      kind: "Planter",
+      title: "Wave",
+      genre: "Sculptural planter",
+      size: "Not fixed",
+      materials:
+        "Foam, reinforcing mesh, tile adhesive, decorative mineral mixes, acrylic, pigments, protective coating",
+      components: [
+        "Foam body",
+        "Reinforcing mesh",
+        "Sculptural layer of tile adhesive with wave-like ribs",
+        "Concealed inner container with drainage",
+        "Protective coating",
+      ],
+      passport: passport([
+        "A sculptural planter with flowing ribs as if carved from sandstone by water. Smooth waves spiral up from the base to a wide rim; warm stone and living leaves emphasise the natural character of the form.",
+        "Foam, reinforcing mesh and tile adhesive; a decorative sandstone-like layer. The wave-shaped ribs are formed and cut by hand, then tinted with acrylic and mineral pigments and sealed with a protective coat.",
+        "Size is not fixed; the version shown is a tall body tapering towards the base with an open top. The light base and concealed inner container with drainage let the planter work both indoors and on a terrace.",
+        "Dust with a soft dry brush; the protected surface may be wiped with a slightly damp cloth. Avoid standing water and waterlogged soil; when placed outdoors, move the planter to a dry room for the winter.",
+      ]),
+      alt: "Planter “Wave”: a tall sandstone planter with smooth wave-like ribs and greenery on top.",
     },
   },
 };

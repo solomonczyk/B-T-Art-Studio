@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "artworks": "node scripts/generate-artworks.mjs",
     "postinstall": "node scripts/fix-bin-shims.mjs"
   },
   "dependencies": {

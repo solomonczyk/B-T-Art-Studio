@@ -212,8 +212,8 @@ export function Hero() {
               <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[26px] border border-cream/15 bg-ink-soft shadow-[0_50px_90px_-30px_rgba(0,0,0,0.75)] [aspect-ratio:1200/1350]">
                 <div ref={imageWrapRef} className="absolute inset-0">
                   <Image
-                    src="/works/tektonika.webp"
-                    alt={dict.works.tektonika.alt}
+                    src="/works/emotion/01-interior.webp"
+                    alt={dict.works.emotion.alt}
                     fill
                     priority
                     sizes="(min-width: 1024px) 36vw, (min-width: 640px) 50vw, 86vw"
@@ -250,7 +250,7 @@ export function Hero() {
             {dict.ui.scroll}
           </a>
           <span className="font-condensed text-[0.64rem] uppercase tracking-[0.24em] text-cream/35">
-            2024—2026
+            2026
           </span>
         </div>
       </div>

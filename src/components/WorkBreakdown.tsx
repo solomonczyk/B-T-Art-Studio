@@ -10,13 +10,14 @@ import { useI18n } from "./I18nProvider";
 
 export function WorkBreakdown() {
   const { dict } = useI18n();
-  const [active, setActive] = useState<HotspotId>("axis");
+  const [active, setActive] = useState<HotspotId>("wave");
   const sectionRef = useRef<HTMLElement>(null);
   const mediaWrapRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
 
   const work = worksBase.find((item) => item.id === breakdownBase.workId) ?? worksBase[0];
+  const cover = work.images[0];
   const copy = dict.works[work.id];
   const activeCopy = dict.breakdown.hotspots[active];
   const activeIndex = hotspotIds.indexOf(active);
@@ -170,10 +171,10 @@ export function WorkBreakdown() {
                 <div
                   ref={frameRef}
                   className="relative will-change-transform"
-                  style={{ aspectRatio: `${work.width} / ${work.height}` }}
+                  style={{ aspectRatio: `${cover.width} / ${cover.height}` }}
                 >
                   <Image
-                    src={work.image}
+                    src={cover.src}
                     alt={copy.alt}
                     fill
                     sizes="(min-width: 1024px) 56vw, 92vw"

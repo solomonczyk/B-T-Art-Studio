@@ -62,6 +62,11 @@ const CARD_LAYOUTS = [
     offset: "md:mt-[11vh] lg:mt-[22vh]",
     mobile: "ml-auto w-[90%] md:ml-0 md:w-auto",
   },
+  {
+    cols: "md:col-start-4 md:col-end-10",
+    offset: "md:mt-[8vh] lg:mt-[14vh]",
+    mobile: "",
+  },
 ];
 
 /** Откуда «вылетает» карточка при появлении: чередование направлений и наклонов. */
@@ -76,6 +81,7 @@ const REVEALS = [
   { x: 110, y: 30, rotate: -2 },
   { x: -95, y: 80, rotate: 1.6 },
   { x: 90, y: -10, rotate: -2.2 },
+  { x: 45, y: 105, rotate: -1.7 },
 ];
 
 export function Gallery() {
@@ -326,6 +332,7 @@ export function Gallery() {
             const layout = CARD_LAYOUTS[index % CARD_LAYOUTS.length];
             const copy = dict.works[work.id];
             const category = dict.categories[work.category];
+            const cover = work.images[0];
 
             return (
               <article
@@ -341,11 +348,11 @@ export function Gallery() {
                 >
                   <div
                     className="relative overflow-hidden rounded-[22px] bg-ink-soft md:rounded-[28px]"
-                    style={{ aspectRatio: `${work.width} / ${work.height}` }}
+                    style={{ aspectRatio: `${cover.width} / ${cover.height}` }}
                   >
                     <div className="gallery-media absolute inset-[-9%]">
                       <Image
-                        src={work.image}
+                        src={cover.src}
                         alt={copy.alt}
                         fill
                         sizes="(min-width: 1024px) 46vw, (min-width: 768px) 50vw, 90vw"
@@ -360,6 +367,13 @@ export function Gallery() {
                     <span className="absolute right-4 top-5 rounded-full border border-cream/25 bg-ink/30 px-3 py-1.5 font-condensed text-[0.6rem] uppercase tracking-[0.18em] text-cream backdrop-blur-md md:right-5 md:top-5">
                       {category.label}
                     </span>
+
+                    {work.images.length > 1 ? (
+                      <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-cream/20 bg-ink/35 px-3 py-1.5 font-condensed text-[0.6rem] uppercase tracking-[0.18em] text-cream/90 backdrop-blur-md md:bottom-5 md:left-5">
+                        <span className="text-clay-light">{String(work.images.length).padStart(2, "0")}</span>
+                        {dict.ui.photos}
+                      </span>
+                    ) : null}
 
                     <span className="absolute bottom-5 right-5 grid h-12 w-12 translate-y-3 place-items-center rounded-full bg-cream text-ink opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:h-14 md:w-14">
                       <ArrowUpRight className="h-5 w-5" strokeWidth={1.6} />

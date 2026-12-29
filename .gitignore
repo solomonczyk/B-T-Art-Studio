@@ -32,4 +32,7 @@ yarn-error.log*
 /tmp
 /contact-sheet.jpg
 
+# source photos and descriptions (not published, not in git)
+/reference/
+
 .vercel

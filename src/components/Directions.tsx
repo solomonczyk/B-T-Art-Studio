@@ -12,7 +12,7 @@ import { useI18n } from "./I18nProvider";
 const CARD_WIDTHS: Record<CategoryId, string> = {
   light: "w-[74vw] sm:w-[50vw] md:w-[40vw] lg:w-[min(28vw,37vh)]",
   painting: "w-[74vw] sm:w-[50vw] md:w-[40vw] lg:w-[min(28vw,37vh)]",
-  walls: "w-[80vw] sm:w-[56vw] md:w-[44vw] lg:w-[min(33vw,45vh)]",
+  walls: "w-[74vw] sm:w-[50vw] md:w-[40vw] lg:w-[min(28vw,37vh)]",
   planters: "w-[74vw] sm:w-[50vw] md:w-[40vw] lg:w-[min(28vw,37vh)]",
 };
 
